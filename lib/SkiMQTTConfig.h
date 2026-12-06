@@ -36,6 +36,7 @@ static const char* MQTT_DEVICE_MODEL = "Skywalker v1";
 static const char* MQTT_CMD_TOPIC = "skywalker/cmd";
 static const char* MQTT_STATUS_TOPIC = "skywalker/status";
 static const char* MQTT_SET_TEMPERATURE_STATE_TOPIC = "skywalker/set_temperature/state";
+static const char* MQTT_SET_TEMPERATURE_COMMAND_TOPIC = "skywalker/set_temperature/command";
 static const char* MQTT_TEMPERATURE_STATE_TOPIC = "skywalker/temperature/state";
 static const char* MQTT_HEAT_STATE_TOPIC = "skywalker/heat/state";
 static const char* MQTT_VENT_STATE_TOPIC = "skywalker/vent/state";

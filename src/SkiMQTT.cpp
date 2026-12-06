@@ -68,6 +68,7 @@ void publishSetTemperatureDiscovery() {
     document["name"] = "Set Temperature";
     document["unique_id"] = String(MQTT_DEVICE_ID) + "_set_temperature";
     document["state_topic"] = MQTT_SET_TEMPERATURE_STATE_TOPIC;
+    document["command_topic"] = MQTT_SET_TEMPERATURE_COMMAND_TOPIC; // Optional: allows HA to send commands to this topic
     document["unit_of_measurement"] = "°C";
     document["device_class"] = "temperature";
     document["state_class"] = "measurement";
@@ -131,6 +132,14 @@ void mqttCallback(char* topic, byte* payload, unsigned int length) {
 
     if (String(topic) == MQTT_CMD_TOPIC && g_cmdHandler != nullptr) {
         g_cmdHandler(message);
+    }
+    else if (String(topic) == MQTT_SET_TEMPERATURE_COMMAND_TOPIC) {
+        String msg = "PID;" + message; + ";SV";
+        Serial.print("Received set temperature command: ");
+        Serial.println(msg);
+        if (g_cmdHandler != nullptr) {
+            g_cmdHandler(msg);
+        }
     }
 }
 
